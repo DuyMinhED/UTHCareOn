@@ -1,0 +1,2391 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UTH CareOn - Chăm sóc sức khỏe sinh viên</title>
+  <style>
+    :root {
+      --primary: #FF6961;
+      --primary-hover: #FF817A;
+      --secondary: #FF9994;
+      --soft-pink: #FFB2AE;
+      --light-pink: #FFCAC7;
+      --very-light-pink: #FFE2E1;
+      --background-soft: #FAF5F5;
+      --white: #FFFFFF;
+      --text-main: #1F2937;
+      --text-muted: #6B7280;
+      --border: #EAD2D2;
+      --shadow: 0 10px 30px rgba(255, 105, 97, 0.12);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--background-soft);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: var(--primary);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .logo span {
+      color: var(--text-main);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-link {
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-main);
+      white-space: nowrap;
+      transition: all 0.2s;
+      position: relative;
+    }
+
+    .nav-link:hover {
+      background: var(--very-light-pink);
+      color: var(--primary);
+    }
+
+    .nav-link.active {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      min-width: 200px;
+      padding: 8px;
+      z-index: 100;
+    }
+
+    .dropdown-menu.show {
+      display: block;
+    }
+
+    .dropdown-item {
+      padding: 10px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dropdown-item:hover {
+      background: var(--very-light-pink);
+      color: var(--primary);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px;
+    }
+
+    .hamburger span {
+      width: 24px;
+      height: 2px;
+      background: var(--text-main);
+      border-radius: 2px;
+      transition: 0.3s;
+    }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 10px 24px 20px;
+    }
+
+    .mobile-menu.show {
+      display: flex;
+    }
+
+    .mobile-menu .nav-link {
+      width: 100%;
+      padding: 12px 14px;
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--very-light-pink);
+      transform: translateY(-2px);
+    }
+
+    .btn-sm {
+      padding: 8px 16px;
+      font-size: 0.85rem;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* ===== SECTIONS ===== */
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .page-section {
+      padding: 100px 0;
+      background: var(--background-soft);
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.03);
+      transition: all 0.3s ease;
+    }
+
+    .page-section.tight {
+      padding: 40px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: var(--text-main);
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 48px;
+      font-size: 1.02rem;
+    }
+
+    /* ===== CARD ===== */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 28px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(255, 105, 97, 0.18);
+    }
+
+    .grid {
+      display: grid;
+      gap: 24px;
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .grid-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      padding: 100px 0 80px;
+      background: linear-gradient(160deg, var(--background-soft) 0%, var(--very-light-pink) 100%);
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.03);
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--very-light-pink);
+      color: var(--primary);
+      padding: 8px 16px;
+      border-radius: 30px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 18px;
+      color: var(--text-main);
+    }
+
+    .hero p.lead {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      max-width: 520px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero-visual {
+      position: relative;
+    }
+
+    .dashboard-mock {
+      background: var(--white);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 24px;
+      border: 1px solid var(--border);
+    }
+
+    .dashboard-mock-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .dashboard-mock-header .dot-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--light-pink);
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .mini-card {
+      background: var(--very-light-pink);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .mini-card .icon {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .mini-card .label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .mini-card .value {
+      font-weight: 700;
+      color: var(--text-main);
+      font-size: 0.95rem;
+    }
+
+    /* ===== PROBLEM / SOLUTION ===== */
+    .problem-card {
+      text-align: left;
+    }
+
+    .problem-card .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--very-light-pink);
+      color: var(--primary);
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .problem-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .problem-card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .step-flow {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      position: relative;
+    }
+
+    .step-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .step-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.2rem;
+      margin: 0 auto 16px;
+    }
+
+    .step-card h3 {
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+    }
+
+    .step-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* ===== FEATURE CARDS ===== */
+    .feature-card {
+      text-align: left;
+    }
+
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--very-light-pink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      margin-bottom: 16px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* ===== STATS ===== */
+    .stats-section {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stat-card {
+      text-align: center;
+      padding: 20px;
+    }
+
+    .stat-number {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stat-label {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 6px;
+    }
+
+    /* ===== TIMELINE ===== */
+    .timeline {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      position: relative;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 28px;
+      left: 5%;
+      right: 5%;
+      height: 2px;
+      background: var(--light-pink);
+      z-index: 0;
+    }
+
+    .timeline-step {
+      flex: 1;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .timeline-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 2px solid var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      margin: 0 auto 14px;
+    }
+
+    .timeline-step h4 {
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    .timeline-step p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* ===== WHY SECTION ===== */
+    .why-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .why-list {
+      list-style: none;
+    }
+
+    .why-list li {
+      padding: 14px 0 14px 34px;
+      position: relative;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .why-list li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      top: 14px;
+      color: var(--primary);
+      font-weight: 800;
+      background: var(--very-light-pink);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+    }
+
+    .for-student-card ul {
+      list-style: none;
+      margin-top: 14px;
+    }
+
+    .for-student-card ul li {
+      padding: 8px 0;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .for-student-card ul li::before {
+      content: '• ';
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    /* ===== CTA ===== */
+    .cta-section {
+      background: linear-gradient(120deg, var(--primary) 0%, var(--secondary) 100%);
+      border-radius: 28px;
+      padding: 60px 40px;
+      text-align: center;
+      color: var(--white);
+      margin: 0 24px;
+    }
+
+    .cta-section h2 {
+      font-size: 2rem;
+      margin-bottom: 14px;
+      font-weight: 800;
+    }
+
+    .cta-section p {
+      max-width: 500px;
+      margin: 0 auto 28px;
+      opacity: 0.95;
+    }
+
+    .cta-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .cta-section .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border-color: var(--white);
+    }
+
+    .cta-section .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .cta-section .btn-primary {
+      background: var(--white);
+      color: var(--primary);
+    }
+
+    .cta-section .btn-primary:hover {
+      background: var(--background-soft);
+    }
+
+    /* ===== AUTH ===== */
+    .auth-wrap {
+      min-height: 60vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
+    }
+
+    .auth-card {
+      background: var(--white);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      width: 100%;
+      max-width: 420px;
+      padding: 36px;
+    }
+
+    .auth-tabs {
+      display: flex;
+      background: var(--very-light-pink);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 26px;
+    }
+
+    .auth-tab {
+      flex: 1;
+      text-align: center;
+      padding: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .auth-tab.active {
+      background: var(--white);
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .auth-form {
+      display: none;
+    }
+
+    .auth-form.active {
+      display: block;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      color: var(--text-main);
+      background: var(--white);
+      transition: border 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .error-text {
+      color: var(--primary);
+      font-size: 0.78rem;
+      margin-top: 4px;
+      display: none;
+    }
+
+    .error-text.show {
+      display: block;
+    }
+
+    /* ===== BADGE STATUS ===== */
+    .badge-status {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .badge-pending {
+      background: var(--very-light-pink);
+      color: var(--primary);
+    }
+
+    .badge-confirmed {
+      background: #DCFCE7;
+      color: #16A34A;
+    }
+
+    .badge-cancelled {
+      background: #F3F4F6;
+      color: #6B7280;
+    }
+
+    /* ===== APPOINTMENT ===== */
+    .page-header {
+      padding: 40px 0 20px;
+      text-align: center;
+    }
+
+    .page-header h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .page-header p {
+      color: var(--text-muted);
+    }
+
+    .appointment-list {
+      margin-top: 20px;
+    }
+
+    .appt-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 18px 22px;
+    }
+
+    .appt-card .label-sm {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .appt-card .val {
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    /* ===== CLINICS ===== */
+    .search-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 16px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-bar input {
+      flex: 1;
+      min-width: 200px;
+      padding: 14px 20px 14px 44px;
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--text-main);
+      background: var(--white);
+      transition: all 0.3s;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+    }
+
+    .search-bar input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 4px 16px rgba(255, 105, 97, 0.15);
+    }
+
+    .filter-chips {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .chip {
+      padding: 8px 16px;
+      border-radius: 20px;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: var(--white);
+      border-color: var(--primary);
+    }
+
+    .clinic-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .clinic-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .clinic-tags {
+      margin: 12px 0;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      background: var(--very-light-pink);
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .clinic-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .map-placeholder {
+      margin-top: 30px;
+      height: 220px;
+      border-radius: 18px;
+      background: repeating-linear-gradient(45deg, var(--very-light-pink), var(--very-light-pink) 10px, var(--light-pink) 10px, var(--light-pink) 20px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-weight: 700;
+      border: 1px solid var(--border);
+      gap: 8px;
+    }
+
+    /* ===== PROFILE ===== */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    .info-row span:first-child {
+      color: var(--text-muted);
+    }
+
+    .info-row span:last-child {
+      font-weight: 600;
+    }
+
+    .history-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .history-table th,
+    .history-table td {
+      text-align: left;
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+
+    .history-table th {
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+    }
+
+    /* ===== MEDICINE ===== */
+    .med-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .med-card .med-info h4 {
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .med-card .med-info p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .med-taken {
+      opacity: 0.6;
+    }
+
+    .med-taken .btn {
+      background: #DCFCE7 !important;
+      color: #16A34A !important;
+      cursor: default;
+    }
+
+    /* ===== CHAT ===== */
+    .chat-wrap {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 20px;
+    }
+
+    .suggestion-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .suggestion-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .suggestion-item:hover {
+      background: var(--very-light-pink);
+    }
+
+    .chat-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      height: 480px;
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .msg {
+      max-width: 75%;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+    }
+
+    .msg-user {
+      align-self: flex-end;
+      background: var(--primary);
+      color: var(--white);
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg-bot {
+      align-self: flex-start;
+      background: var(--very-light-pink);
+      color: var(--text-main);
+      border-bottom-left-radius: 4px;
+    }
+
+    .chat-input-row {
+      display: flex;
+      gap: 10px;
+      padding: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .chat-input-row input {
+      flex: 1;
+    }
+
+    .chat-disclaimer {
+      padding: 10px 20px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background: var(--background-soft);
+      border-top: 1px solid var(--border);
+    }
+
+    /* ===== NEWS ===== */
+    .news-featured {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 24px;
+      margin-bottom: 30px;
+    }
+
+    .news-img {
+      height: 100%;
+      min-height: 180px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--primary), var(--soft-pink));
+    }
+
+    .news-img.sm {
+      height: 140px;
+      margin-bottom: 14px;
+    }
+
+    .news-tag {
+      display: inline-block;
+      background: var(--very-light-pink);
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .news-date {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    /* ===== TOAST ===== */
+    .toast-container {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 3000;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toast {
+      background: var(--white);
+      border-left: 4px solid var(--primary);
+      box-shadow: var(--shadow);
+      border-radius: 10px;
+      padding: 14px 18px;
+      min-width: 260px;
+      font-size: 0.9rem;
+      animation: slideIn 0.3s ease;
+    }
+
+    .toast.success {
+      border-left-color: #16A34A;
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 50px 0 24px;
+      margin-top: 40px;
+    }
+
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+
+    .footer-inner h3 {
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .footer-inner p,
+    .footer-inner div {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.9;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .step-flow {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-2,
+      .grid-3,
+      .grid-4 {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .why-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline {
+        flex-direction: column;
+        gap: 26px;
+      }
+
+      .timeline::before {
+        display: none;
+      }
+
+      .news-featured {
+        grid-template-columns: 1fr;
+      }
+
+      .chat-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+
+      .grid-2,
+      .grid-3,
+      .grid-4 {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 1.9rem;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .appt-card {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .cta-section {
+        margin: 0 12px;
+        padding: 40px 20px;
+      }
+
+      .container {
+        padding: 0 16px;
+      }
+    }
+
+    @media (min-width: 901px) {
+      .hero {
+        position: sticky;
+        top: 68px;
+        min-height: calc(100vh - 68px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 1;
+        padding: 40px 0;
+      }
+      .hero .container {
+        width: 100%;
+      }
+      .page-section {
+        min-height: 85vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        position: relative;
+        z-index: 2;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="logo" onclick="showSection('home')">UTH <span>CareOn</span></div>
+      <div class="nav-links" id="navLinks">
+        <div class="nav-link active" data-section="home" onclick="showSection('home')">Trang chủ</div>
+        <div class="nav-link" data-section="appointment" onclick="showSection('appointment')">Đặt lịch</div>
+        <div class="nav-link" data-section="clinics" onclick="showSection('clinics')">Phòng khám</div>
+        <div class="nav-link" data-section="profile" onclick="showSection('profile')">Hồ sơ</div>
+        <div class="dropdown">
+          <div class="nav-link" onclick="toggleDropdown(event)">Tiện ích ▾</div>
+          <div class="dropdown-menu" id="utilityDropdown">
+            <div class="dropdown-item" onclick="showSection('medicine')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"></path><path d="m8.5 8.5 7 7"></path></svg> Nhắc uống thuốc
+            </div>
+            <div class="dropdown-item" onclick="showSection('chat')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg> Chat hỗ trợ
+            </div>
+            <div class="dropdown-item" onclick="showSection('news')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"></path><path d="M18 14h-8M18 18h-8M16 6H10v4h6V6Z"></path></svg> Tin tức sức khỏe
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav-right">
+        <button class="btn btn-primary btn-sm" onclick="showSection('auth')">Đăng nhập</button>
+        <div class="hamburger" onclick="toggleMobileMenu()">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="nav-link" onclick="showSection('home')">Trang chủ</div>
+      <div class="nav-link" onclick="showSection('auth')">Đăng nhập</div>
+      <div class="nav-link" onclick="showSection('appointment')">Đặt lịch</div>
+      <div class="nav-link" onclick="showSection('clinics')">Phòng khám</div>
+      <div class="nav-link" onclick="showSection('profile')">Hồ sơ</div>
+      <div class="nav-link" onclick="showSection('medicine')">Nhắc uống thuốc</div>
+      <div class="nav-link" onclick="showSection('chat')">Chat hỗ trợ</div>
+      <div class="nav-link" onclick="showSection('news')">Tin tức</div>
+    </div>
+  </nav>
+
+  <!-- ================= HOME ================= -->
+  <section class="section active" id="home">
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="container hero-inner">
+        <div>
+          <div class="badge">Nền tảng chăm sóc sức khỏe cho sinh viên UTH</div>
+          <h1>Chăm sóc sức khỏe sinh viên UTH dễ dàng hơn</h1>
+          <p class="lead">UTH CareOn giúp sinh viên đặt lịch khám, theo dõi hồ sơ sức khỏe, nhận nhắc uống thuốc và cập
+            nhật thông tin y tế cần thiết ngay trên một nền tảng duy nhất.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="showSection('appointment')">Đặt lịch khám ngay</button>
+            <button class="btn btn-outline"
+              onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">Khám phá tính
+              năng</button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="dashboard-mock">
+            <div class="dashboard-mock-header">
+              <strong style="font-size:0.9rem;">Dashboard sức khỏe</strong>
+              <div class="dot-group">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+              </div>
+            </div>
+            <div class="mini-grid">
+              <div class="mini-card">
+                <div class="icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                </div>
+                <div class="label">Lịch khám hôm nay</div>
+                <div class="value">14:00 - Nha khoa</div>
+              </div>
+              <div class="mini-card">
+                <div class="icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"></path>
+                    <path d="m8.5 8.5 7 7"></path>
+                  </svg>
+                </div>
+                <div class="label">Nhắc uống thuốc</div>
+                <div class="value">2 loại - 08:00</div>
+              </div>
+              <div class="mini-card">
+                <div class="icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                  </svg>
+                </div>
+                <div class="label">Chỉ số BMI</div>
+                <div class="value">21.4 - Bình thường</div>
+              </div>
+              <div class="mini-card">
+                <div class="icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                      d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z">
+                    </path>
+                  </svg>
+                </div>
+                <div class="label">Chat hỗ trợ</div>
+                <div class="value">1 tin nhắn mới</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROBLEM -->
+    <div class="page-section">
+      <div class="container">
+        <h2 class="section-title">Những vấn đề sinh viên thường gặp</h2>
+        <p class="section-subtitle">Chăm sóc sức khỏe khi đi học không hề đơn giản nếu thiếu công cụ hỗ trợ phù hợp.</p>
+        <div class="grid grid-4">
+          <div class="card problem-card">
+            <div class="num">01</div>
+            <h3>Khó tìm phòng khám gần trường</h3>
+            <p>Sinh viên mất thời gian tra cứu địa chỉ, chuyên khoa và giờ làm việc.</p>
+          </div>
+          <div class="card problem-card">
+            <div class="num">02</div>
+            <h3>Quên lịch khám hoặc lịch uống thuốc</h3>
+            <p>Không có công cụ nhắc nhở cá nhân hóa.</p>
+          </div>
+          <div class="card problem-card">
+            <div class="num">03</div>
+            <h3>Hồ sơ sức khỏe bị phân tán</h3>
+            <p>Thông tin khám bệnh, chỉ số sức khỏe khó theo dõi lại.</p>
+          </div>
+          <div class="card problem-card">
+            <div class="num">04</div>
+            <h3>Thiếu kênh tư vấn nhanh</h3>
+            <p>Sinh viên không biết nên xử lý thế nào khi gặp triệu chứng cơ bản.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SOLUTION -->
+    <div class="page-section" style="background: var(--white);">
+      <div class="container">
+        <h2 class="section-title">UTH CareOn giải quyết như thế nào?</h2>
+        <p class="section-subtitle">Chỉ với 3 bước đơn giản, sinh viên có thể quản lý toàn bộ sức khỏe của mình.</p>
+        <div class="step-flow">
+          <div class="step-card">
+            <div class="step-circle">1</div>
+            <h3>Tạo tài khoản sinh viên</h3>
+            <p>Đăng nhập/đăng ký bằng mã số sinh viên.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-circle">2</div>
+            <h3>Sử dụng dịch vụ y tế</h3>
+            <p>Đặt lịch khám, tìm phòng khám, nhận tư vấn sức khỏe.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-circle">3</div>
+            <h3>Theo dõi sức khỏe lâu dài</h3>
+            <p>Lưu hồ sơ, lịch sử khám, chỉ số sức khỏe và lịch uống thuốc.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEATURES -->
+    <div class="page-section" id="features">
+      <div class="container">
+        <h2 class="section-title">Tính năng nổi bật</h2>
+        <p class="section-subtitle">Đầy đủ công cụ chăm sóc sức khỏe dành riêng cho sinh viên UTH.</p>
+        <div class="grid grid-3">
+          <div class="card feature-card">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            </div>
+            <h3>Đặt lịch khám</h3>
+            <p>Chọn chuyên khoa, ngày giờ, cơ sở khám và gửi yêu cầu đặt lịch nhanh chóng.</p>
+          </div>
+          <div class="card feature-card">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9Z"></path><path d="M9 22V12h6v10M12 5v4M10 7h4"></path></svg>
+            </div>
+            <h3>Phòng khám gần UTH</h3>
+            <p>Tra cứu danh sách bệnh viện, phòng khám theo khoảng cách và chuyên khoa.</p>
+          </div>
+          <div class="card feature-card">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg>
+            </div>
+            <h3>Hồ sơ sức khỏe</h3>
+            <p>Quản lý thông tin cá nhân, chỉ số sức khỏe và lịch sử khám.</p>
+          </div>
+          <div class="card feature-card">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"></path><path d="m8.5 8.5 7 7"></path></svg>
+            </div>
+            <h3>Nhắc uống thuốc</h3>
+            <p>Tạo lịch uống thuốc, đánh dấu đã uống và theo dõi thuốc trong ngày.</p>
+          </div>
+          <div class="card feature-card">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+            </div>
+            <h3>Chat hỗ trợ sức khỏe</h3>
+            <p>Gửi câu hỏi nhanh và nhận phản hồi tham khảo từ hệ thống.</p>
+          </div>
+          <div class="card feature-card">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"></path><path d="M18 14h-8M18 18h-8M16 6H10v4h6V6Z"></path></svg>
+            </div>
+            <h3>Tin tức sức khỏe</h3>
+            <p>Cập nhật kiến thức về dinh dưỡng, tâm lý, vận động và phòng bệnh.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="page-section stats-section">
+      <div class="container">
+        <div class="grid grid-4">
+          <div class="stat-card">
+            <div class="stat-number">500+</div>
+            <div class="stat-label">sinh viên có thể sử dụng</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">20+</div>
+            <div class="stat-label">phòng khám/bệnh viện gần UTH</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">24/7</div>
+            <div class="stat-label">hỗ trợ thông tin sức khỏe</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">5+</div>
+            <div class="stat-label">nhóm chức năng chính</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOOKING FLOW -->
+    <div class="page-section">
+      <div class="container">
+        <h2 class="section-title">Quy trình đặt lịch khám</h2>
+        <p class="section-subtitle">Chỉ mất vài bước để có một lịch khám phù hợp.</p>
+        <div class="timeline">
+          <div class="timeline-step">
+            <div class="timeline-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            </div>
+            <h4>Chọn chuyên khoa</h4>
+            <p>Chọn lĩnh vực cần khám</p>
+          </div>
+          <div class="timeline-step">
+            <div class="timeline-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9Z"></path><path d="M9 22V12h6v10M12 5v4M10 7h4"></path></svg>
+            </div>
+            <h4>Chọn phòng khám</h4>
+            <p>Chọn cơ sở phù hợp</p>
+          </div>
+          <div class="timeline-step">
+            <div class="timeline-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            </div>
+            <h4>Chọn ngày giờ</h4>
+            <p>Chọn thời gian rảnh</p>
+          </div>
+          <div class="timeline-step">
+            <div class="timeline-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path></svg>
+            </div>
+            <h4>Gửi yêu cầu</h4>
+            <p>Xác nhận đặt lịch</p>
+          </div>
+          <div class="timeline-step">
+            <div class="timeline-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            </div>
+            <h4>Theo dõi trạng thái</h4>
+            <p>Cập nhật lịch khám</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEMO DASHBOARD -->
+    <div class="page-section" style="background: var(--white);">
+      <div class="container">
+        <h2 class="section-title">Khu vực demo trải nghiệm</h2>
+        <p class="section-subtitle">Một góc nhìn nhanh giống trang quản lý cá nhân của bạn.</p>
+        <div class="grid grid-4">
+          <div class="card">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            </div>
+            <h3 style="font-size:1rem;">Lịch khám sắp tới</h3>
+            <p style="color:var(--text-muted); font-size:0.88rem; margin-top:8px;">08/07 - 14:00 - Khoa Răng hàm mặt</p>
+          </div>
+          <div class="card">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"></path><path d="m8.5 8.5 7 7"></path></svg>
+            </div>
+            <h3 style="font-size:1rem;">Thuốc cần uống hôm nay</h3>
+            <p style="color:var(--text-muted); font-size:0.88rem; margin-top:8px;">Paracetamol - 08:00, 20:00</p>
+          </div>
+          <div class="card">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+            </div>
+            <h3 style="font-size:1rem;">Chỉ số sức khỏe</h3>
+            <p style="color:var(--text-muted); font-size:0.88rem; margin-top:8px;">BMI 21.4 · Huyết áp 110/70</p>
+          </div>
+          <div class="card">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"></path><path d="M18 14h-8M18 18h-8M16 6H10v4h6V6Z"></path></svg>
+            </div>
+            <h3 style="font-size:1rem;">Tin tức gợi ý</h3>
+            <p style="color:var(--text-muted); font-size:0.88rem; margin-top:8px;">Dinh dưỡng hợp lý cho mùa thi</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WHY -->
+    <div class="page-section">
+      <div class="container why-inner">
+        <div>
+          <h2 style="font-size:1.8rem; font-weight:800; margin-bottom:20px;">Vì sao phù hợp với sinh viên UTH?</h2>
+          <ul class="why-list">
+            <li>Giao diện đơn giản, dễ sử dụng</li>
+            <li>Tập trung vào nhu cầu sức khỏe sinh viên</li>
+            <li>Hỗ trợ tìm cơ sở y tế gần trường</li>
+            <li>Có thể mở rộng thành hệ thống thật trong tương lai</li>
+          </ul>
+        </div>
+        <div class="card for-student-card">
+          <h3 style="font-size:1.1rem;">Dành cho sinh viên</h3>
+          <ul>
+            <li>Đăng nhập bằng MSSV</li>
+            <li>Theo dõi lịch khám cá nhân</li>
+            <li>Quản lý hồ sơ sức khỏe</li>
+            <li>Nhắc nhở uống thuốc</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="page-section">
+      <div class="cta-section">
+        <h2>Bắt đầu chăm sóc sức khỏe của bạn ngay hôm nay</h2>
+        <p>Đặt lịch khám, theo dõi hồ sơ sức khỏe và nhận nhắc nhở y tế chỉ trong vài thao tác.</p>
+        <div class="cta-actions">
+          <button class="btn btn-primary" onclick="showSection('appointment')">Đặt lịch khám</button>
+          <button class="btn btn-outline" onclick="showSection('clinics')">Xem phòng khám gần UTH</button>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ================= AUTH ================= -->
+  <section class="section" id="auth">
+    <div class="auth-wrap">
+      <div class="auth-card">
+        <div class="auth-tabs">
+          <div class="auth-tab active" onclick="switchAuthTab('login')">Đăng nhập</div>
+          <div class="auth-tab" onclick="switchAuthTab('register')">Đăng ký</div>
+        </div>
+
+        <form class="auth-form active" id="loginForm" onsubmit="return handleLogin(event)">
+          <div class="form-group">
+            <label>Mã số sinh viên</label>
+            <input type="text" id="loginMssv" placeholder="VD: 2201234567">
+            <div class="error-text" id="err-loginMssv">Vui lòng nhập mã số sinh viên</div>
+          </div>
+          <div class="form-group">
+            <label>Mật khẩu</label>
+            <input type="password" id="loginPass" placeholder="Nhập mật khẩu">
+            <div class="error-text" id="err-loginPass">Vui lòng nhập mật khẩu</div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Đăng nhập</button>
+        </form>
+
+        <form class="auth-form" id="registerForm" onsubmit="return handleRegister(event)">
+          <div class="form-group">
+            <label>Họ tên</label>
+            <input type="text" id="regName" placeholder="Nguyễn Văn A">
+            <div class="error-text" id="err-regName">Vui lòng nhập họ tên</div>
+          </div>
+          <div class="form-group">
+            <label>Mã số sinh viên</label>
+            <input type="text" id="regMssv" placeholder="VD: 2201234567">
+            <div class="error-text" id="err-regMssv">Vui lòng nhập mã số sinh viên</div>
+          </div>
+          <div class="form-group">
+            <label>Email sinh viên</label>
+            <input type="email" id="regEmail" placeholder="email@sv.uth.edu.vn">
+            <div class="error-text" id="err-regEmail">Email không hợp lệ</div>
+          </div>
+          <div class="form-group">
+            <label>Số điện thoại</label>
+            <input type="tel" id="regPhone" placeholder="09xxxxxxxx">
+            <div class="error-text" id="err-regPhone">Vui lòng nhập số điện thoại</div>
+          </div>
+          <div class="form-group">
+            <label>Mật khẩu</label>
+            <input type="password" id="regPass" placeholder="Nhập mật khẩu">
+            <div class="error-text" id="err-regPass">Vui lòng nhập mật khẩu</div>
+          </div>
+          <div class="form-group">
+            <label>Xác nhận mật khẩu</label>
+            <input type="password" id="regPass2" placeholder="Nhập lại mật khẩu">
+            <div class="error-text" id="err-regPass2">Mật khẩu xác nhận không khớp</div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Đăng ký</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= APPOINTMENT ================= -->
+  <section class="section" id="appointment">
+    <div class="container">
+      <div class="page-header">
+        <h1>Đặt lịch khám</h1>
+        <p>Điền thông tin bên dưới để đặt lịch khám nhanh chóng.</p>
+      </div>
+
+      <div class="card">
+        <form id="appointmentForm" onsubmit="return handleAppointmentSubmit(event)">
+          <div class="form-row">
+            <div class="form-group"><label>Họ tên sinh viên</label><input type="text" id="apptName"
+                placeholder="Nguyễn Văn A"></div>
+            <div class="form-group"><label>Mã số sinh viên</label><input type="text" id="apptMssv"
+                placeholder="VD: 2201234567"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Chuyên khoa cần khám</label>
+              <select id="apptSpecialty">
+                <option>Tổng quát</option>
+                <option>Răng hàm mặt</option>
+                <option>Da liễu</option>
+                <option>Mắt</option>
+                <option>Tai mũi họng</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Phòng khám/bệnh viện</label>
+              <select id="apptClinic">
+                <option>Phòng khám Đa khoa UTH Care</option>
+                <option>Bệnh viện Quận 9</option>
+                <option>Nha khoa Smile UTH</option>
+                <option>Phòng khám Da liễu An Phú</option>
+                <option>Bệnh viện Mắt Sài Gòn</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Ngày khám</label><input type="date" id="apptDate"></div>
+            <div class="form-group"><label>Giờ khám</label><input type="time" id="apptTime"></div>
+          </div>
+          <div class="form-group">
+            <label>Triệu chứng mô tả ngắn</label>
+            <textarea id="apptSymptom" rows="3" placeholder="Mô tả triệu chứng của bạn..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Gửi yêu cầu đặt lịch</button>
+        </form>
+      </div>
+
+      <div class="appointment-list grid" id="appointmentList"></div>
+    </div>
+    <div style="height:60px;"></div>
+  </section>
+
+  <!-- ================= CLINICS ================= -->
+  <section class="section" id="clinics">
+    <div class="container">
+      <div class="page-header">
+        <h1>Phòng khám, bệnh viện gần UTH</h1>
+        <p>Tìm cơ sở y tế phù hợp với nhu cầu của bạn.</p>
+      </div>
+
+      <div class="search-bar">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="clinicSearch" placeholder="Tìm theo tên phòng khám..." oninput="filterClinics()">
+      </div>
+      <div class="filter-chips" id="filterChips">
+        <div class="chip active" data-cat="Tất cả" onclick="setClinicFilter('Tất cả')">Tất cả</div>
+        <div class="chip" data-cat="Tổng quát" onclick="setClinicFilter('Tổng quát')">Tổng quát</div>
+        <div class="chip" data-cat="Răng hàm mặt" onclick="setClinicFilter('Răng hàm mặt')">Răng hàm mặt</div>
+        <div class="chip" data-cat="Da liễu" onclick="setClinicFilter('Da liễu')">Da liễu</div>
+        <div class="chip" data-cat="Mắt" onclick="setClinicFilter('Mắt')">Mắt</div>
+        <div class="chip" data-cat="Tai mũi họng" onclick="setClinicFilter('Tai mũi họng')">Tai mũi họng</div>
+      </div>
+
+      <div class="grid grid-3" id="clinicList"></div>
+
+      <div class="map-placeholder">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon><line x1="9" y1="3" x2="9" y2="18"></line><line x1="15" y1="6" x2="15" y2="21"></line></svg>
+        Bản đồ khu vực phòng khám gần UTH
+      </div>
+    </div>
+    <div style="height:60px;"></div>
+  </section>
+
+  <!-- ================= PROFILE ================= -->
+  <section class="section" id="profile">
+    <div class="container">
+      <div class="page-header">
+        <h1>Hồ sơ sức khỏe</h1>
+        <p>Thông tin cá nhân và lịch sử khám bệnh của bạn.</p>
+      </div>
+
+      <div class="profile-grid">
+        <div class="card">
+          <h3 style="margin-bottom:14px;">Thông tin sinh viên</h3>
+          <div class="info-row"><span>Họ tên</span><span>Trần Minh Anh</span></div>
+          <div class="info-row"><span>MSSV</span><span>2201234567</span></div>
+          <div class="info-row"><span>Ngày sinh</span><span>15/03/2004</span></div>
+          <div class="info-row"><span>Giới tính</span><span>Nam</span></div>
+          <div class="info-row"><span>Nhóm máu</span><span>O+</span></div>
+          <div class="info-row"><span>SĐT khẩn cấp</span><span>0909 123 456</span></div>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:14px;">Chỉ số sức khỏe</h3>
+          <div class="info-row"><span>Chiều cao</span><span>172 cm</span></div>
+          <div class="info-row"><span>Cân nặng</span><span>63 kg</span></div>
+          <div class="info-row"><span>BMI</span><span>21.4 (Bình thường)</span></div>
+          <div class="info-row"><span>Huyết áp</span><span>110/70 mmHg</span></div>
+          <div class="info-row"><span>Nhịp tim</span><span>72 bpm</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:14px;">Lịch sử khám</h3>
+        <div style="overflow-x:auto;">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>Ngày khám</th>
+                <th>Cơ sở khám</th>
+                <th>Chẩn đoán</th>
+                <th>Ghi chú</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>12/05/2026</td>
+                <td>Phòng khám Đa khoa UTH Care</td>
+                <td>Viêm họng nhẹ</td>
+                <td>Uống thuốc theo đơn 5 ngày</td>
+              </tr>
+              <tr>
+                <td>20/03/2026</td>
+                <td>Nha khoa Smile UTH</td>
+                <td>Sâu răng số 6</td>
+                <td>Đã trám răng</td>
+              </tr>
+              <tr>
+                <td>02/01/2026</td>
+                <td>Bệnh viện Quận 9</td>
+                <td>Khám sức khỏe tổng quát</td>
+                <td>Chỉ số bình thường</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div style="margin-top:20px;">
+        <button class="btn btn-primary" onclick="showToast('Đã cập nhật hồ sơ thành công!', 'success')">Cập nhật hồ
+          sơ</button>
+      </div>
+    </div>
+    <div style="height:60px;"></div>
+  </section>
+
+  <!-- ================= MEDICINE ================= -->
+  <section class="section" id="medicine">
+    <div class="container">
+      <div class="page-header">
+        <h1>Nhắc uống thuốc</h1>
+        <p>Quản lý lịch uống thuốc hằng ngày của bạn.</p>
+      </div>
+
+      <div class="card">
+        <form id="medicineForm" onsubmit="return handleMedicineSubmit(event)">
+          <div class="form-row">
+            <div class="form-group"><label>Tên thuốc</label><input type="text" id="medName"
+                placeholder="VD: Paracetamol"></div>
+            <div class="form-group"><label>Liều lượng</label><input type="text" id="medDosage" placeholder="VD: 500mg">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Thời gian uống</label><input type="time" id="medTime"></div>
+            <div class="form-group"><label>Số lần/ngày</label><input type="number" id="medFreq" min="1"
+                placeholder="VD: 2"></div>
+          </div>
+          <div class="form-group"><label>Ghi chú</label><input type="text" id="medNote"
+              placeholder="Uống sau khi ăn..."></div>
+          <button type="submit" class="btn btn-primary">Thêm thuốc</button>
+        </form>
+      </div>
+
+      <h3 style="margin:30px 0 16px;">Danh sách thuốc hôm nay</h3>
+      <div class="grid grid-2" id="medicineList"></div>
+    </div>
+    <div style="height:60px;"></div>
+  </section>
+
+  <!-- ================= CHAT ================= -->
+  <section class="section" id="chat">
+    <div class="container">
+      <div class="page-header">
+        <h1>Chat hỗ trợ sức khỏe</h1>
+        <p>Đặt câu hỏi và nhận phản hồi tham khảo nhanh chóng.</p>
+      </div>
+
+      <div class="chat-wrap">
+        <div class="suggestion-list">
+          <div class="suggestion-item" onclick="sendQuickMessage('Tôi bị đau đầu nên làm gì?')">Tôi bị đau đầu nên làm
+            gì?</div>
+          <div class="suggestion-item" onclick="sendQuickMessage('Tôi muốn đặt lịch khám')">Tôi muốn đặt lịch khám</div>
+          <div class="suggestion-item" onclick="sendQuickMessage('Tôi cần tư vấn uống thuốc')">Tôi cần tư vấn uống thuốc
+          </div>
+          <div class="suggestion-item" onclick="sendQuickMessage('Khi nào nên đi khám?')">Khi nào nên đi khám?</div>
+        </div>
+        <div class="chat-box">
+          <div class="chat-messages" id="chatMessages">
+            <div class="msg msg-bot">Xin chào! Mình là trợ lý sức khỏe UTH CareOn. Bạn cần hỗ trợ gì hôm nay? 😊</div>
+          </div>
+          <div class="chat-input-row">
+            <input type="text" id="chatInput" placeholder="Nhập tin nhắn..."
+              onkeypress="if(event.key==='Enter') sendChatMessage()">
+            <button class="btn btn-primary" onclick="sendChatMessage()">Gửi</button>
+          </div>
+          <div class="chat-disclaimer">⚠️ Thông tin tư vấn chỉ mang tính tham khảo, không thay thế chẩn đoán y khoa.
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="height:60px;"></div>
+  </section>
+
+  <!-- ================= NEWS ================= -->
+  <section class="section" id="news">
+    <div class="container">
+      <div class="page-header">
+        <h1>Tin tức sức khỏe cho sinh viên</h1>
+        <p>Kiến thức hữu ích giúp bạn sống khỏe mỗi ngày.</p>
+      </div>
+      <div id="newsContainer"></div>
+    </div>
+    <div style="height:60px;"></div>
+  </section>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <h3>UTH CareOn</h3>
+          <p>Nền tảng chăm sóc sức khỏe dành riêng cho sinh viên UTH, giúp bạn đặt lịch khám, theo dõi hồ sơ sức khỏe và
+            nhận tư vấn nhanh chóng mỗi ngày.</p>
+        </div>
+        <div>
+          <h3 style="font-size:1rem;">Liên hệ</h3>
+          <div>Hotline: 1900 6868 (demo)</div>
+          <div>Email: CareOn@uth.edu.vn</div>
+        </div>
+        <div>
+          <h3 style="font-size:1rem;">Truy cập nhanh</h3>
+          <div style="cursor:pointer;" onclick="showSection('appointment')">Đặt lịch khám</div>
+          <div style="cursor:pointer;" onclick="showSection('clinics')">Phòng khám gần UTH</div>
+          <div style="cursor:pointer;" onclick="showSection('chat')">Chat hỗ trợ</div>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2026 UTH CareOn — Dự án demo học tập, không dùng cho mục đích y tế thực tế.</div>
+    </div>
+  </footer>
+
+  <script>
+    /* ===================== MOCK DATA ===================== */
+    let clinics = [
+      { name: "Phòng khám Đa khoa UTH Care", address: "123 Nguyễn Hữu Thọ, Q7, TP.HCM", distance: "0.8 km", phone: "028 1234 5678", hours: "07:00 - 20:00", specialty: "Tổng quát" },
+      { name: "Nha khoa Smile UTH", address: "45 Nguyễn Văn Linh, Q7, TP.HCM", distance: "1.2 km", phone: "028 2233 4455", hours: "08:00 - 19:00", specialty: "Răng hàm mặt" },
+      { name: "Phòng khám Da liễu An Phú", address: "88 Lê Văn Lương, Q7, TP.HCM", distance: "1.5 km", phone: "028 5566 7788", hours: "08:00 - 18:00", specialty: "Da liễu" },
+      { name: "Bệnh viện Mắt Sài Gòn", address: "12 Nguyễn Thị Thập, Q7, TP.HCM", distance: "2.1 km", phone: "028 3344 5566", hours: "07:30 - 17:30", specialty: "Mắt" },
+      { name: "Phòng khám Tai Mũi Họng UTH", address: "56 Huỳnh Tấn Phát, Q7, TP.HCM", distance: "2.4 km", phone: "028 4455 6677", hours: "08:00 - 17:00", specialty: "Tai mũi họng" },
+      { name: "Bệnh viện Quận 9", address: "9 Lê Văn Việt, TP. Thủ Đức", distance: "3.5 km", phone: "028 6677 8899", hours: "24/7", specialty: "Tổng quát" }
+    ];
+
+    let newsList = [
+      { title: "5 thói quen giúp sinh viên ngủ tốt hơn", desc: "Những mẹo đơn giản giúp bạn cải thiện giấc ngủ, tăng khả năng tập trung học tập.", date: "01/07/2026", tag: "Giấc ngủ" },
+      { title: "Cách phòng tránh cảm cúm khi đi học", desc: "Giữ sức khỏe mùa dịch với những nguyên tắc phòng bệnh cơ bản mà hiệu quả.", date: "28/06/2026", tag: "Phòng bệnh" },
+      { title: "Dinh dưỡng hợp lý cho mùa thi", desc: "Ăn uống khoa học giúp sinh viên duy trì năng lượng và sự tỉnh táo trong kỳ thi.", date: "20/06/2026", tag: "Dinh dưỡng" },
+      { title: "Khi nào sinh viên nên đi khám sức khỏe?", desc: "Những dấu hiệu cảnh báo bạn không nên bỏ qua và cần đi khám sớm.", date: "15/06/2026", tag: "Sức khỏe" }
+    ];
+
+    let appointments = [
+      { date: "08/07/2026", time: "14:00", location: "Phòng khám Đa khoa UTH Care", specialty: "Tổng quát", status: "confirmed" },
+      { date: "12/07/2026", time: "09:30", location: "Nha khoa Smile UTH", specialty: "Răng hàm mặt", status: "pending" }
+    ];
+
+    let medicines = [
+      { name: "Paracetamol", dosage: "500mg", time: "08:00", taken: false },
+      { name: "Vitamin C", dosage: "1000mg", time: "12:00", taken: true },
+      { name: "Men tiêu hóa", dosage: "1 gói", time: "20:00", taken: false }
+    ];
+
+    let currentClinicFilter = "Tất cả";
+    let medIdCounter = 100;
+
+    /* ===================== NAVIGATION ===================== */
+    function showSection(sectionId) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById(sectionId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.toggle('active', link.dataset.section === sectionId);
+      });
+
+      document.getElementById('mobileMenu').classList.remove('show');
+      document.getElementById('utilityDropdown').classList.remove('show');
+      window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+
+      if (sectionId === 'clinics') renderClinics();
+      if (sectionId === 'news') renderNews();
+      if (sectionId === 'appointment') renderAppointments();
+      if (sectionId === 'medicine') renderMedicines();
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('show');
+    }
+
+    function toggleDropdown(e) {
+      e.stopPropagation();
+      document.getElementById('utilityDropdown').classList.toggle('show');
+    }
+    document.addEventListener('click', () => {
+      document.getElementById('utilityDropdown').classList.remove('show');
+    });
+
+    /* ===================== AUTH ===================== */
+    function switchAuthTab(tab) {
+      document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+      if (tab === 'login') {
+        document.querySelectorAll('.auth-tab')[0].classList.add('active');
+        document.getElementById('loginForm').classList.add('active');
+      } else {
+        document.querySelectorAll('.auth-tab')[1].classList.add('active');
+        document.getElementById('registerForm').classList.add('active');
+      }
+    }
+
+    function clearErrors(ids) {
+      ids.forEach(id => document.getElementById('err-' + id)?.classList.remove('show'));
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      clearErrors(['loginMssv', 'loginPass']);
+      const mssv = document.getElementById('loginMssv').value.trim();
+      const pass = document.getElementById('loginPass').value.trim();
+      let valid = true;
+      if (!mssv) { document.getElementById('err-loginMssv').classList.add('show'); valid = false; }
+      if (!pass) { document.getElementById('err-loginPass').classList.add('show'); valid = false; }
+      if (!valid) return false;
+      showToast('Đăng nhập thành công! Chào mừng bạn quay lại.', 'success');
+      document.getElementById('loginForm').reset();
+      setTimeout(() => showSection('home'), 800);
+      return false;
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const ids = ['regName', 'regMssv', 'regEmail', 'regPhone', 'regPass', 'regPass2'];
+      clearErrors(ids);
+      const vals = {};
+      ids.forEach(id => vals[id] = document.getElementById(id).value.trim());
+      let valid = true;
+
+      if (!vals.regName) { document.getElementById('err-regName').classList.add('show'); valid = false; }
+      if (!vals.regMssv) { document.getElementById('err-regMssv').classList.add('show'); valid = false; }
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!vals.regEmail || !emailRegex.test(vals.regEmail)) { document.getElementById('err-regEmail').classList.add('show'); valid = false; }
+      if (!vals.regPhone) { document.getElementById('err-regPhone').classList.add('show'); valid = false; }
+      if (!vals.regPass) { document.getElementById('err-regPass').classList.add('show'); valid = false; }
+      if (!vals.regPass2 || vals.regPass2 !== vals.regPass) { document.getElementById('err-regPass2').classList.add('show'); valid = false; }
+
+      if (!valid) return false;
+      showToast('Đăng ký thành công! Bạn có thể đăng nhập ngay.', 'success');
+      document.getElementById('registerForm').reset();
+      switchAuthTab('login');
+      return false;
+    }
+
+    /* ===================== APPOINTMENT ===================== */
+    function renderAppointments() {
+      const list = document.getElementById('appointmentList');
+      list.innerHTML = '';
+      if (appointments.length === 0) {
+        list.innerHTML = '<p style="color:var(--text-muted); text-align:center; padding:30px 0;">Chưa có lịch khám nào.</p>';
+        return;
+      }
+      appointments.forEach(a => {
+        const statusMap = {
+          pending: { text: 'Chờ xác nhận', cls: 'badge-pending' },
+          confirmed: { text: 'Đã xác nhận', cls: 'badge-confirmed' },
+          cancelled: { text: 'Đã hủy', cls: 'badge-cancelled' }
+        };
+        const s = statusMap[a.status];
+        const card = document.createElement('div');
+        card.className = 'card appt-card';
+        card.innerHTML = `
+      <div><div class="label-sm">Ngày</div><div class="val">${a.date}</div></div>
+      <div><div class="label-sm">Giờ</div><div class="val">${a.time}</div></div>
+      <div><div class="label-sm">Địa điểm</div><div class="val">${a.location}</div></div>
+      <div><div class="label-sm">Chuyên khoa</div><div class="val">${a.specialty}</div></div>
+      <div><span class="badge-status ${s.cls}">${s.text}</span></div>
+    `;
+        list.appendChild(card);
+      });
+    }
+
+    function handleAppointmentSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('apptName').value.trim();
+      const mssv = document.getElementById('apptMssv').value.trim();
+      const date = document.getElementById('apptDate').value;
+      const time = document.getElementById('apptTime').value;
+
+      if (!name || !mssv || !date || !time) {
+        showToast('Vui lòng điền đầy đủ thông tin bắt buộc!', 'error');
+        return false;
+      }
+
+      const specialty = document.getElementById('apptSpecialty').value;
+      const clinic = document.getElementById('apptClinic').value;
+      const dateObj = new Date(date);
+      const formattedDate = dateObj.toLocaleDateString('vi-VN');
+
+      appointments.unshift({ date: formattedDate, time, location: clinic, specialty, status: 'pending' });
+      renderAppointments();
+      document.getElementById('appointmentForm').reset();
+      showToast('Đặt lịch khám thành công! Đang chờ xác nhận.', 'success');
+      return false;
+    }
+
+    /* ===================== CLINICS ===================== */
+    function renderClinics() {
+      const list = document.getElementById('clinicList');
+      const searchTerm = document.getElementById('clinicSearch').value.toLowerCase();
+      list.innerHTML = '';
+      const filtered = clinics.filter(c => {
+        const matchCat = currentClinicFilter === 'Tất cả' || c.specialty === currentClinicFilter;
+        const matchSearch = c.name.toLowerCase().includes(searchTerm);
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        list.innerHTML = '<p style="color:var(--text-muted); grid-column: 1/-1; text-align:center; padding:30px 0;">Không tìm thấy phòng khám phù hợp.</p>';
+        return;
+      }
+
+      filtered.forEach(c => {
+        const card = document.createElement('div');
+        card.className = 'card clinic-card';
+        card.innerHTML = `
+      <h3>${c.name}</h3>
+      <div class="clinic-meta"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 6px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>${c.address}</div>
+      <div class="clinic-meta"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 6px;"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>Cách UTH: ${c.distance}</div>
+      <div class="clinic-meta"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 6px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>${c.phone}</div>
+      <div class="clinic-meta"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 6px;"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>${c.hours}</div>
+      <div class="clinic-tags"><span class="tag">${c.specialty}</span></div>
+      <div class="clinic-actions">
+        <button class="btn btn-outline btn-sm" onclick="showToast('Đang xem chi tiết ${c.name}', 'success')">Xem chi tiết</button>
+        <button class="btn btn-primary btn-sm" onclick="showSection('appointment')">Đặt lịch</button>
+      </div>
+    `;
+        list.appendChild(card);
+      });
+    }
+
+    function filterClinics() { renderClinics(); }
+
+    function setClinicFilter(cat) {
+      currentClinicFilter = cat;
+      document.querySelectorAll('.chip').forEach(chip => {
+        chip.classList.toggle('active', chip.dataset.cat === cat);
+      });
+      renderClinics();
+    }
+
+    /* ===================== MEDICINE ===================== */
+    function renderMedicines() {
+      const list = document.getElementById('medicineList');
+      list.innerHTML = '';
+      medicines.forEach((m, idx) => {
+        const card = document.createElement('div');
+        card.className = 'card med-card' + (m.taken ? ' med-taken' : '');
+        card.innerHTML = `
+      <div class="med-info">
+        <h4>${m.name}</h4>
+        <p>${m.dosage} · <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 4px; margin-top: -2px;"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>${m.time}</p>
+      </div>
+      <button class="btn ${m.taken ? '' : 'btn-primary'} btn-sm" onclick="markMedicineAsTaken(${idx})" ${m.taken ? 'disabled' : ''}>
+        ${m.taken ? '✓ Đã uống' : 'Đánh dấu đã uống'}
+      </button>
+    `;
+        list.appendChild(card);
+      });
+    }
+
+    function handleMedicineSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('medName').value.trim();
+      const dosage = document.getElementById('medDosage').value.trim();
+      const time = document.getElementById('medTime').value;
+
+      if (!name || !dosage || !time) {
+        showToast('Vui lòng điền đầy đủ thông tin thuốc!', 'error');
+        return false;
+      }
+
+      medicines.push({ name, dosage, time, taken: false });
+      renderMedicines();
+      document.getElementById('medicineForm').reset();
+      showToast('Đã thêm thuốc vào danh sách nhắc nhở!', 'success');
+      return false;
+    }
+
+    function markMedicineAsTaken(idx) {
+      medicines[idx].taken = true;
+      renderMedicines();
+      showToast('Đã đánh dấu uống thuốc!', 'success');
+    }
+
+    /* ===================== CHAT ===================== */
+    const botResponses = {
+      'tôi bị đau đầu nên làm gì?': 'Bạn nên nghỉ ngơi, uống đủ nước và tránh ánh sáng mạnh. Nếu đau đầu kéo dài hoặc nghiêm trọng, hãy đặt lịch khám để được tư vấn kỹ hơn nhé!',
+      'tôi muốn đặt lịch khám': 'Bạn có thể vào mục "Đặt lịch" trên thanh menu để chọn chuyên khoa và thời gian phù hợp. Mình chuyển bạn đến đó nhé?',
+      'tôi cần tư vấn uống thuốc': 'Bạn có thể dùng mục "Nhắc uống thuốc" để tạo lịch uống thuốc và nhận nhắc nhở hằng ngày. Nếu có thắc mắc về liều dùng, nên hỏi thêm bác sĩ hoặc dược sĩ nhé.',
+      'khi nào nên đi khám?': 'Nếu triệu chứng kéo dài hơn 2-3 ngày, sốt cao, hoặc ảnh hưởng đến sinh hoạt hằng ngày, bạn nên đi khám sớm để được chẩn đoán chính xác.'
+    };
+
+    function sendQuickMessage(text) {
+      document.getElementById('chatInput').value = text;
+      sendChatMessage();
+    }
+
+    function sendChatMessage() {
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const messagesBox = document.getElementById('chatMessages');
+      const userMsg = document.createElement('div');
+      userMsg.className = 'msg msg-user';
+      userMsg.textContent = text;
+      messagesBox.appendChild(userMsg);
+
+      input.value = '';
+      messagesBox.scrollTop = messagesBox.scrollHeight;
+
+      setTimeout(() => {
+        const key = text.toLowerCase();
+        const reply = botResponses[key] || 'Cảm ơn bạn đã chia sẻ. Đây là hệ thống demo nên phản hồi chỉ mang tính tham khảo. Bạn nên đặt lịch khám hoặc liên hệ cơ sở y tế gần nhất để được tư vấn chính xác.';
+        const botMsg = document.createElement('div');
+        botMsg.className = 'msg msg-bot';
+        botMsg.textContent = reply;
+        messagesBox.appendChild(botMsg);
+        messagesBox.scrollTop = messagesBox.scrollHeight;
+      }, 500);
+    }
+
+    /* ===================== NEWS ===================== */
+    function renderNews() {
+      const container = document.getElementById('newsContainer');
+      container.innerHTML = '';
+
+      const featured = newsList[0];
+      const featuredDiv = document.createElement('div');
+      featuredDiv.className = 'news-featured';
+      featuredDiv.innerHTML = `
+    <div class="news-img"></div>
+    <div>
+      <span class="news-tag">${featured.tag}</span>
+      <h2 style="font-size:1.4rem; margin-bottom:10px;">${featured.title}</h2>
+      <p style="color:var(--text-muted);">${featured.desc}</p>
+      <div class="news-date">${featured.date}</div>
+      <button class="btn btn-primary btn-sm" style="margin-top:16px;" onclick="showToast('Đang mở bài viết: ${featured.title}', 'success')">Đọc thêm</button>
+    </div>
+  `;
+      container.appendChild(featuredDiv);
+
+      const grid = document.createElement('div');
+      grid.className = 'grid grid-3';
+      newsList.slice(1).forEach(n => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+      <div class="news-img sm"></div>
+      <span class="news-tag">${n.tag}</span>
+      <h3 style="font-size:1rem; margin-bottom:8px;">${n.title}</h3>
+      <p style="color:var(--text-muted); font-size:0.88rem;">${n.desc}</p>
+      <div class="news-date">${n.date}</div>
+      <button class="btn btn-outline btn-sm" style="margin-top:14px;" onclick="showToast('Đang mở bài viết: ${n.title}', 'success')">Đọc thêm</button>
+    `;
+        grid.appendChild(card);
+      });
+      container.appendChild(grid);
+    }
+
+    /* ===================== TOAST ===================== */
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'toast ' + (type === 'success' ? 'success' : '');
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s';
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    /* ===================== INIT ===================== */
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAppointments();
+      renderClinics();
+      renderMedicines();
+      renderNews();
+    });
+  </script>
+
+</body>
+
+</html>
